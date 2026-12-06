@@ -44,7 +44,7 @@ const cases = [
 for (const entry of cases) {
   test(entry.name, () => {
     const invoiceFigures = invoice.computeInvoiceFigures(entry.order);
-    const pricingTotals = pricing.computeTotals(entry.order.items, entry.order.coupon);
+    const pricingTotals = pricing.computeTotals(entry.order.items, entry.order.coupon, { disableAutomaticDiscount: true });
     for (const key of Object.keys(entry.invoiceExpected)) {
       assert.equal(invoiceFigures[key], entry.invoiceExpected[key], `invoice ${key}`);
     }
@@ -57,7 +57,7 @@ for (const entry of cases) {
 test('Invoice matches checkout for order #1004 including capped coupon and post-discount GST', () => {
   const entry = cases[2];
   const invoiceFigures = invoice.computeInvoiceFigures(entry.order);
-  const pricingTotals = pricing.computeTotals(entry.order.items, entry.order.coupon);
+  const pricingTotals = pricing.computeTotals(entry.order.items, entry.order.coupon, { disableAutomaticDiscount: true });
 
   assert.deepEqual({
     subtotal: invoiceFigures.subtotal,

@@ -200,6 +200,8 @@ function updateCartPreview() {
     var t = res.totals;
     document.getElementById('preview-subtotal').textContent = fmtMoney(t.subtotal);
     document.getElementById('preview-discount').textContent = '-' + fmtMoney(t.discount);
+    document.querySelector('.discount-row span:first-child').textContent = t.automaticDiscount > 0
+      ? 'Discounts (incl. 5% automatic)' : 'Discounts';
     document.getElementById('preview-tax').textContent = fmtMoney(t.tax);
     document.getElementById('preview-total').textContent = fmtMoney(t.total);
 
